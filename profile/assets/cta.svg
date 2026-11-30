@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200" role="img" aria-label="Work with us">
+
+  <style>
+    .bg { fill: #ffffff; }
+    .card { fill: #ffffff; stroke: #e3e8ec; }
+    .tint { fill: #ecfdf8; }
+    .title { fill: #0b1220; }
+    .accent { fill: #0d9488; }
+    .ink { stroke: #0d9488; }
+    .muted { fill: #5b6775; }
+    .chip { fill: #f3f6f8; stroke: #e3e8ec; }
+    .chipText { fill: #334155; }
+    .btn { fill: #0b1220; }
+    .btnText { fill: #ffffff; }
+    .btn2 { fill: #ffffff; stroke: #cbd5e1; }
+    .btn2Text { fill: #0b1220; }
+    text { font-family: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .card { fill: #0d1117; stroke: #273241; }
+      .tint { fill: #0f2a2a; }
+      .title { fill: #f3f6f8; }
+      .accent { fill: #2dd4bf; }
+      .ink { stroke: #2dd4bf; }
+      .muted { fill: #9aa7b4; }
+      .chip { fill: #161c25; stroke: #273241; }
+      .chipText { fill: #c8d2dc; }
+      .btn { fill: #2dd4bf; }
+      .btnText { fill: #06201d; }
+      .btn2 { fill: #0d1117; stroke: #3b4756; }
+      .btn2Text { fill: #f3f6f8; }
+    }
+  </style>
+
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0AFFE8" stop-opacity="0.22"/><stop offset="1" stop-color="#0AFFE8" stop-opacity="0"/></linearGradient></defs>
+<rect class="card" x="0.5" y="0.5" width="1199" height="199" rx="20" stroke-width="1"/>
+<rect x="0.5" y="0.5" width="1199" height="199" rx="20" fill="url(#g)"/>
+<text class="title" x="56" y="82" font-size="30" font-weight="800" letter-spacing="-0.5">Have a product in mind?</text>
+<text class="muted" x="56" y="116" font-size="17">Production-ready apps, polished UX and AI features that actually ship.</text>
+<g transform="translate(56 140)" font-size="13.5" font-weight="600">
+<rect class="chip" width="118" height="30" rx="15" stroke-width="1"/><text class="chipText" x="16" y="20">Quality code</text>
+<rect class="chip" x="128" width="128" height="30" rx="15" stroke-width="1"/><text class="chipText" x="144" y="20">Rapid delivery</text>
+<rect class="chip" x="266" width="188" height="30" rx="15" stroke-width="1"/><text class="chipText" x="282" y="20">Transparent communication</text>
+<rect class="chip" x="464" width="152" height="30" rx="15" stroke-width="1"/><text class="chipText" x="480" y="20">AI-ready from day one</text>
+</g>
+</svg>
