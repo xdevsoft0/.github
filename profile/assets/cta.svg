@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200" role="img" aria-label="Work with us">
-
-  <style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200">
+<style>
     .bg { fill: #ffffff; }
+    .grid { stroke: #e6ebef; }
     .card { fill: #ffffff; stroke: #e3e8ec; }
     .tint { fill: #ecfdf8; }
     .title { fill: #0b1220; }
@@ -14,9 +14,11 @@
     .btnText { fill: #ffffff; }
     .btn2 { fill: #ffffff; stroke: #cbd5e1; }
     .btn2Text { fill: #0b1220; }
+    .sweep { stroke: #0d9488; }
     text { font-family: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #0d1117; }
+      .grid { stroke: #1b2430; }
       .card { fill: #0d1117; stroke: #273241; }
       .tint { fill: #0f2a2a; }
       .title { fill: #f3f6f8; }
@@ -29,18 +31,47 @@
       .btnText { fill: #06201d; }
       .btn2 { fill: #0d1117; stroke: #3b4756; }
       .btn2Text { fill: #f3f6f8; }
+      .sweep { stroke: #2dd4bf; }
     }
-  </style>
 
-<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0AFFE8" stop-opacity="0.22"/><stop offset="1" stop-color="#0AFFE8" stop-opacity="0"/></linearGradient></defs>
-<rect class="card" x="0.5" y="0.5" width="1199" height="199" rx="20" stroke-width="1"/>
-<rect x="0.5" y="0.5" width="1199" height="199" rx="20" fill="url(#g)"/>
-<text class="title" x="56" y="82" font-size="30" font-weight="800" letter-spacing="-0.5">Have a product in mind?</text>
-<text class="muted" x="56" y="116" font-size="17">Production-ready apps, polished UX and AI features that actually ship.</text>
-<g transform="translate(56 140)" font-size="13.5" font-weight="600">
-<rect class="chip" width="118" height="30" rx="15" stroke-width="1"/><text class="chipText" x="16" y="20">Quality code</text>
-<rect class="chip" x="128" width="128" height="30" rx="15" stroke-width="1"/><text class="chipText" x="144" y="20">Rapid delivery</text>
-<rect class="chip" x="266" width="188" height="30" rx="15" stroke-width="1"/><text class="chipText" x="282" y="20">Transparent communication</text>
-<rect class="chip" x="464" width="152" height="30" rx="15" stroke-width="1"/><text class="chipText" x="480" y="20">AI-ready from day one</text>
-</g>
+    @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pop { 0% { opacity: 0; transform: scale(.8); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes drift { 0% { transform: translate(0,0); } 50% { transform: translate(-60px, 24px); } 100% { transform: translate(0,0); } }
+    @keyframes words { 0%, 24% { opacity: 1; transform: translateY(0); } 30%, 94% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes dash { to { stroke-dashoffset: 0; } }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .up { opacity: 0; animation: up .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    .pop { opacity: 0; transform-origin: center; transform-box: fill-box; animation: pop .6s cubic-bezier(.2,.7,.2,1) forwards; }
+    .d1 { animation-delay: .1s } .d2 { animation-delay: .25s } .d3 { animation-delay: .4s } .d4 { animation-delay: .55s }
+    .d5 { animation-delay: .7s } .d6 { animation-delay: .85s } .d7 { animation-delay: 1s } .d8 { animation-delay: 1.15s }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; } }
+@keyframes pulse { 0% { opacity: 1; transform: scale(1);} 70% { opacity: 0; transform: scale(2.6);} 100% { opacity: 0; } }</style>
+
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0AFFE8" stop-opacity="0.22"/><stop offset="1" stop-color="#0AFFE8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#0AFFE8" stop-opacity="0.18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <clipPath id="c"><rect x="0.5" y="0.5" width="1199" height="199" rx="20"/></clipPath>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="1199" height="199" rx="20" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="1199" height="199" rx="20" fill="url(#g)"/>
+  <g clip-path="url(#c)"><rect x="0" y="0" width="1200" height="200" fill="url(#sh)" style="animation: shimmer 5s 1s ease-in-out infinite"/></g>
+  <text class="title up d1" x="56" y="82" font-size="30" font-weight="800" letter-spacing="-0.5">Have a product in mind?</text>
+  <text class="muted up d2" x="56" y="116" font-size="17">Production-ready apps, polished UX and AI features that actually ship.</text>
+  <g transform="translate(56 140)" font-size="13.5" font-weight="600">
+    <g class="up d3"><rect class="chip" width="118" height="30" rx="15" stroke-width="1"/><text class="chipText" x="16" y="20">Quality code</text></g>
+    <g class="up d4"><rect class="chip" x="128" width="128" height="30" rx="15" stroke-width="1"/><text class="chipText" x="144" y="20">Rapid delivery</text></g>
+    <g class="up d5"><rect class="chip" x="266" width="214" height="30" rx="15" stroke-width="1"/><text class="chipText" x="282" y="20">Transparent communication</text></g>
+    <g class="up d6"><rect class="chip" x="490" width="168" height="30" rx="15" stroke-width="1"/><text class="chipText" x="506" y="20">AI-ready from day one</text></g>
+  </g>
+  <g transform="translate(900 60)"><g class="pop d4">
+    <rect class="btn" width="244" height="80" rx="16"/>
+    <text class="btnText" x="122" y="40" font-size="18" font-weight="700" text-anchor="middle">Start a conversation</text>
+    <text class="btnText" x="122" y="62" font-size="13" text-anchor="middle" opacity=".75">xdevsoft0@gmail.com</text>
+    <g style="animation: pulse 2s infinite; transform-origin: 224px 16px;">
+      <circle cx="224" cy="16" r="5" fill="#0AFFE8"/>
+    </g>
+  </g></g>
+
 </svg>

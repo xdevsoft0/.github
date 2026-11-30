@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="170" height="46" viewBox="0 0 170 46">
-  <style>
+<style>
     .bg { fill: #ffffff; }
+    .grid { stroke: #e6ebef; }
     .card { fill: #ffffff; stroke: #e3e8ec; }
     .tint { fill: #ecfdf8; }
     .title { fill: #0b1220; }
@@ -13,9 +14,11 @@
     .btnText { fill: #ffffff; }
     .btn2 { fill: #ffffff; stroke: #cbd5e1; }
     .btn2Text { fill: #0b1220; }
+    .sweep { stroke: #0d9488; }
     text { font-family: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #0d1117; }
+      .grid { stroke: #1b2430; }
       .card { fill: #0d1117; stroke: #273241; }
       .tint { fill: #0f2a2a; }
       .title { fill: #f3f6f8; }
@@ -28,6 +31,22 @@
       .btnText { fill: #06201d; }
       .btn2 { fill: #0d1117; stroke: #3b4756; }
       .btn2Text { fill: #f3f6f8; }
+      .sweep { stroke: #2dd4bf; }
     }
-  </style>
-<rect class="btn" x="0.5" y="0.5" width="169" height="45" rx="12"/><text class="btnText" x="85.0" y="29" font-size="15" font-weight="700" text-anchor="middle">Email us</text></svg>
+
+    @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pop { 0% { opacity: 0; transform: scale(.8); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes drift { 0% { transform: translate(0,0); } 50% { transform: translate(-60px, 24px); } 100% { transform: translate(0,0); } }
+    @keyframes words { 0%, 24% { opacity: 1; transform: translateY(0); } 30%, 94% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes dash { to { stroke-dashoffset: 0; } }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .up { opacity: 0; animation: up .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    .pop { opacity: 0; transform-origin: center; transform-box: fill-box; animation: pop .6s cubic-bezier(.2,.7,.2,1) forwards; }
+    .d1 { animation-delay: .1s } .d2 { animation-delay: .25s } .d3 { animation-delay: .4s } .d4 { animation-delay: .55s }
+    .d5 { animation-delay: .7s } .d6 { animation-delay: .85s } .d7 { animation-delay: 1s } .d8 { animation-delay: 1.15s }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; } }
+</style>
+<g class="up" style="animation-delay:1.2s"><rect class="btn" x="0.5" y="0.5" width="169" height="45" rx="12"/><text class="btnText" x="85.0" y="29" font-size="15" font-weight="700" text-anchor="middle">Email us</text></g>
+</svg>

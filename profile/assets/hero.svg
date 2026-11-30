@@ -1,104 +1,136 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="XDEVSOFT — Full-stack, cross-platform, AI-powered development studio">
-  <style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340">
+<style>
     .bg { fill: #ffffff; }
     .grid { stroke: #e6ebef; }
     .card { fill: #ffffff; stroke: #e3e8ec; }
+    .tint { fill: #ecfdf8; }
     .title { fill: #0b1220; }
     .accent { fill: #0d9488; }
+    .ink { stroke: #0d9488; }
     .muted { fill: #5b6775; }
     .chip { fill: #f3f6f8; stroke: #e3e8ec; }
     .chipText { fill: #334155; }
-    .dot { fill: #0d9488; }
-    .xmark { stroke: #0d9488; }
-    .glow { fill: url(#glowLight); }
+    .btn { fill: #0b1220; }
+    .btnText { fill: #ffffff; }
+    .btn2 { fill: #ffffff; stroke: #cbd5e1; }
+    .btn2Text { fill: #0b1220; }
+    .sweep { stroke: #0d9488; }
     text { font-family: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #0d1117; }
       .grid { stroke: #1b2430; }
       .card { fill: #0d1117; stroke: #273241; }
+      .tint { fill: #0f2a2a; }
       .title { fill: #f3f6f8; }
       .accent { fill: #2dd4bf; }
+      .ink { stroke: #2dd4bf; }
       .muted { fill: #9aa7b4; }
       .chip { fill: #161c25; stroke: #273241; }
       .chipText { fill: #c8d2dc; }
-      .dot { fill: #2dd4bf; }
-      .xmark { stroke: #2dd4bf; }
-      .glow { fill: url(#glowDark); }
+      .btn { fill: #2dd4bf; }
+      .btnText { fill: #06201d; }
+      .btn2 { fill: #0d1117; stroke: #3b4756; }
+      .btn2Text { fill: #f3f6f8; }
+      .sweep { stroke: #2dd4bf; }
     }
-  </style>
+
+    @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pop { 0% { opacity: 0; transform: scale(.8); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes drift { 0% { transform: translate(0,0); } 50% { transform: translate(-60px, 24px); } 100% { transform: translate(0,0); } }
+    @keyframes words { 0%, 24% { opacity: 1; transform: translateY(0); } 30%, 94% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes dash { to { stroke-dashoffset: 0; } }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .up { opacity: 0; animation: up .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    .pop { opacity: 0; transform-origin: center; transform-box: fill-box; animation: pop .6s cubic-bezier(.2,.7,.2,1) forwards; }
+    .d1 { animation-delay: .1s } .d2 { animation-delay: .25s } .d3 { animation-delay: .4s } .d4 { animation-delay: .55s }
+    .d5 { animation-delay: .7s } .d6 { animation-delay: .85s } .d7 { animation-delay: 1s } .d8 { animation-delay: 1.15s }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; } }
+
+    .word { opacity: 0; animation: words 12.8s ease-in-out infinite; }
+    .line { opacity: 0; animation: up .35s ease-out forwards; }
+    </style>
+
   <defs>
-    <radialGradient id="glowLight" cx="0.85" cy="0.2" r="0.6">
-      <stop offset="0" stop-color="#0AFFE8" stop-opacity="0.35"/>
-      <stop offset="0.5" stop-color="#0AFFE8" stop-opacity="0.08"/>
-      <stop offset="1" stop-color="#0AFFE8" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowDark" cx="0.85" cy="0.2" r="0.6">
-      <stop offset="0" stop-color="#0AFFE8" stop-opacity="0.22"/>
-      <stop offset="0.5" stop-color="#0AFFE8" stop-opacity="0.05"/>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0AFFE8" stop-opacity="0.38"/>
+      <stop offset="0.55" stop-color="#0AFFE8" stop-opacity="0.08"/>
       <stop offset="1" stop-color="#0AFFE8" stop-opacity="0"/>
     </radialGradient>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
       <path class="grid" d="M28 0H0V28" fill="none" stroke-width="1"/>
     </pattern>
     <clipPath id="r"><rect width="1200" height="340" rx="20"/></clipPath>
+    <clipPath id="wordclip"><rect x="0" y="-60" width="520" height="80"/></clipPath>
   </defs>
-
   <g clip-path="url(#r)">
     <rect class="bg" width="1200" height="340"/>
     <rect width="1200" height="340" fill="url(#grid)" opacity="0.9"/>
-    <rect class="glow" width="1200" height="340"/>
+    <g style="animation: drift 9s ease-in-out infinite; transform-origin: center;">
+      <ellipse cx="1000" cy="60" rx="520" ry="300" fill="url(#glow)"/>
+    </g>
   </g>
   <rect class="card" x="0.5" y="0.5" width="1199" height="339" rx="20" fill="none" stroke-width="1"/>
+  <path class="sweep" d="M20 339.5 H1180" fill="none" stroke-width="2" stroke-linecap="round" stroke-dasharray="1160" stroke-dashoffset="1160" style="animation: dash 1.6s .3s cubic-bezier(.2,.7,.2,1) forwards" opacity="0.9"/>
 
-  <!-- Mark -->
-  <g transform="translate(64 70)">
+  <g transform="translate(64 62)"><g class="pop d1">
     <rect class="chip" width="64" height="64" rx="16" stroke-width="1"/>
-    <path class="xmark" d="M18 18 L46 46 M46 18 L18 46" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path class="ink" d="M18 18 L46 46 M46 18 L18 46" stroke-width="7" stroke-linecap="round" fill="none"/>
+  </g></g>
+
+  <text class="title up d2" x="148" y="92" font-size="24" font-weight="700" letter-spacing="2">XDEVSOFT</text>
+  <g class="up d3">
+    <text class="title" x="148" y="146" font-size="54" font-weight="800" letter-spacing="-1.5">We build</text>
+    <g transform="translate(398 146)" clip-path="url(#wordclip)">
+      <text class="accent word" x="0" y="0" font-size="54" font-weight="800" letter-spacing="-1.5" style="animation-delay:0.0s">mobile apps</text>
+<text class="accent word" x="0" y="0" font-size="54" font-weight="800" letter-spacing="-1.5" style="animation-delay:3.2s">web platforms</text>
+<text class="accent word" x="0" y="0" font-size="54" font-weight="800" letter-spacing="-1.5" style="animation-delay:6.4s">AI products</text>
+<text class="accent word" x="0" y="0" font-size="54" font-weight="800" letter-spacing="-1.5" style="animation-delay:9.600000000000001s">cloud backends</text>
+
+    </g>
   </g>
+  <text class="muted up d4" x="148" y="180" font-size="18" font-weight="500">Full-stack · Cross-platform · AI-powered development studio</text>
 
-  <!-- Wordmark -->
-  <text class="title" x="148" y="117" font-size="54" font-weight="800" letter-spacing="-1.5">XDEVSOFT</text>
-  <text class="muted" x="148" y="152" font-size="19" font-weight="500">Full-stack · Cross-platform · AI-powered development studio</text>
-
-  <!-- Chips -->
-  <g transform="translate(64 204)" font-size="15" font-weight="600">
-    <g>
+  <g transform="translate(64 216)" font-size="15" font-weight="600">
+    <g class="up d5">
       <rect class="chip" width="206" height="40" rx="20" stroke-width="1"/>
-      <circle class="dot" cx="20" cy="20" r="5"/>
+      <circle class="accent" cx="20" cy="20" r="5"/>
       <text class="chipText" x="34" y="25">Flutter &amp; Dart native-feel</text>
     </g>
-    <g transform="translate(220 0)">
+    <g transform="translate(220 0)"><g class="up d6">
       <rect class="chip" width="178" height="40" rx="20" stroke-width="1"/>
-      <circle class="dot" cx="20" cy="20" r="5"/>
+      <circle class="accent" cx="20" cy="20" r="5"/>
       <text class="chipText" x="34" y="25">Next.js &amp; TypeScript</text>
-    </g>
-    <g transform="translate(412 0)">
+    </g></g>
+    <g transform="translate(412 0)"><g class="up d7">
       <rect class="chip" width="186" height="40" rx="20" stroke-width="1"/>
-      <circle class="dot" cx="20" cy="20" r="5"/>
+      <circle class="accent" cx="20" cy="20" r="5"/>
       <text class="chipText" x="34" y="25">LLM pipelines in prod</text>
-    </g>
+    </g></g>
   </g>
 
-  <!-- Stats -->
-  <g transform="translate(64 276)" font-size="14">
+  <g transform="translate(64 290)" font-size="14"><g class="up d8">
     <text class="title" font-weight="700" x="0" y="0">15+</text><text class="muted" x="32" y="0">apps shipped</text>
     <text class="title" font-weight="700" x="150" y="0">55</text><text class="muted" x="174" y="0">public repos</text>
     <text class="title" font-weight="700" x="290" y="0">100%</text><text class="muted" x="336" y="0">open-source first</text>
-  </g>
+  </g></g>
 
-  <!-- Decorative code card -->
-  <g transform="translate(820 72)">
+  <g transform="translate(820 72)"><g class="up d4">
     <rect class="card" width="316" height="196" rx="14" stroke-width="1"/>
     <circle cx="20" cy="20" r="5" fill="#f87171"/>
     <circle cx="38" cy="20" r="5" fill="#fbbf24"/>
     <circle cx="56" cy="20" r="5" fill="#34d399"/>
     <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
-      <text class="muted" x="20" y="56"><tspan class="accent" font-weight="700">class</tspan> <tspan class="title">App</tspan> <tspan class="accent" font-weight="700">extends</tspan> <tspan class="title">StatelessWidget</tspan> {</text>
-      <text class="muted" x="36" y="80">@override</text>
-      <text class="muted" x="36" y="104"><tspan class="title">Widget</tspan> build(<tspan class="title">BuildContext</tspan> c) =&gt;</text>
-      <text class="muted" x="52" y="128"><tspan class="title">MaterialApp</tspan>(</text>
-      <text class="muted" x="68" y="152">theme: <tspan class="accent">Brand</tspan>.light,</text>
-      <text class="muted" x="68" y="176">home: <tspan class="accent">AIHome</tspan>(),</text>
+      <text class="muted line" x="20" y="56" style="animation-delay:1.0s"><tspan class="accent" font-weight="700">class</tspan> <tspan class="title">App</tspan> <tspan class="accent" font-weight="700">extends</tspan> <tspan class="title">StatelessWidget</tspan> {</text>
+<text class="muted line" x="36" y="80" style="animation-delay:1.35s">@override</text>
+<text class="muted line" x="36" y="104" style="animation-delay:1.7s"><tspan class="title">Widget</tspan> build(<tspan class="title">BuildContext</tspan> c) =&gt;</text>
+<text class="muted line" x="52" y="128" style="animation-delay:2.05s"><tspan class="title">MaterialApp</tspan>(</text>
+<text class="muted line" x="68" y="152" style="animation-delay:2.4s">theme: <tspan class="accent">Brand</tspan>.light,</text>
+<text class="muted line" x="68" y="176" style="animation-delay:2.75s">home: <tspan class="accent">AIHome</tspan>(),</text>
+
+      <rect class="accent" x="208" y="164" width="7" height="16" style="animation: blink 1s step-end infinite"/>
     </g>
-  </g>
+  </g></g>
+
 </svg>
