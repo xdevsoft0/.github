@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="mailto:xdevsoft0@gmail.com"><img src="./assets/btn-email.svg" alt="Email us" height="46"></a>&nbsp;
-  <a href="https://linkedin.com/company/104334345"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" height="46"></a>&nbsp;
-  <a href="https://twitter.com/xdevsoft"><img src="./assets/btn-x.svg" alt="Follow on X" height="46"></a>&nbsp;
-  <a href="https://github.com/orgs/xdevsoft0/repositories"><img src="./assets/btn-repos.svg" alt="Explore repos" height="46"></a>
+  <a href="mailto:xdevsoft0@gmail.com"><img src="./assets/btn-email.svg" alt="Email us" height="44"></a>&nbsp;
+  <a href="https://linkedin.com/company/104334345"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" height="44"></a>&nbsp;
+  <a href="https://twitter.com/xdevsoft"><img src="./assets/btn-x.svg" alt="Follow on X" height="44"></a>&nbsp;
+  <a href="https://github.com/orgs/xdevsoft0/repositories"><img src="./assets/btn-repos.svg" alt="Explore repos" height="44"></a>
 </p>
 
 <br>
@@ -21,6 +21,14 @@ We are a small, senior team that builds scalable, polished and intelligent softw
 
 <p align="center">
   <img src="./assets/expertise.svg" alt="Mobile (Flutter & Dart), Modern Web, Backend & Cloud, AI & Automation" width="100%">
+</p>
+
+<br>
+
+## Selected open source
+
+<p align="center">
+  <a href="https://github.com/orgs/xdevsoft0/repositories"><img src="./assets/projects.svg" alt="xdev_cli, sleep-sounds-library, excerise_library" width="100%"></a>
 </p>
 
 <br>
@@ -63,7 +71,7 @@ We are a small, senior team that builds scalable, polished and intelligent softw
 ## Tech stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=flutter,dart,react,nextjs,tailwind,nodejs,express,python,firebase,supabase,postgresql,mongodb,redis,docker,aws,git,github,figma,vscode&perline=10&theme=light" alt="Flutter, Dart, React, Next.js, Tailwind, Node.js, Express, Python, Firebase, Supabase, PostgreSQL, MongoDB, Redis, Docker, AWS, Git, GitHub, Figma, VS Code">
+  <img src="https://skillicons.dev/icons?i=flutter,dart,react,nextjs,tailwind,nodejs,express,python,firebase,supabase,postgresql,mongodb,redis,docker,aws,git,github,figma,vscode&perline=10&theme=dark" alt="Flutter, Dart, React, Next.js, Tailwind, Node.js, Express, Python, Firebase, Supabase, PostgreSQL, MongoDB, Redis, Docker, AWS, Git, GitHub, Figma, VS Code">
 </p>
 
 <br>
@@ -101,7 +109,7 @@ We are a small, senior team that builds scalable, polished and intelligent softw
 ## Work with us
 
 <p align="center">
-  <a href="mailto:xdevsoft0@gmail.com"><img src="./assets/cta.svg" alt="Have a product in mind? Email xdevsoft0@gmail.com" width="100%"></a>
+  <a href="mailto:xdevsoft0@gmail.com"><img src="./assets/cta.svg" alt="Have something worth building? Email xdevsoft0@gmail.com" width="100%"></a>
 </p>
 
 <p align="center">
