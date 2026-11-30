@@ -1,136 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440">
 <style>
-    .bg { fill: #ffffff; }
-    .grid { stroke: #e6ebef; }
-    .card { fill: #ffffff; stroke: #e3e8ec; }
-    .tint { fill: #ecfdf8; }
-    .title { fill: #0b1220; }
-    .accent { fill: #0d9488; }
-    .ink { stroke: #0d9488; }
-    .muted { fill: #5b6775; }
-    .chip { fill: #f3f6f8; stroke: #e3e8ec; }
-    .chipText { fill: #334155; }
-    .btn { fill: #0b1220; }
-    .btnText { fill: #ffffff; }
-    .btn2 { fill: #ffffff; stroke: #cbd5e1; }
-    .btn2Text { fill: #0b1220; }
-    .sweep { stroke: #0d9488; }
     text { font-family: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #0d1117; }
-      .grid { stroke: #1b2430; }
-      .card { fill: #0d1117; stroke: #273241; }
-      .tint { fill: #0f2a2a; }
-      .title { fill: #f3f6f8; }
-      .accent { fill: #2dd4bf; }
-      .ink { stroke: #2dd4bf; }
-      .muted { fill: #9aa7b4; }
-      .chip { fill: #161c25; stroke: #273241; }
-      .chipText { fill: #c8d2dc; }
-      .btn { fill: #2dd4bf; }
-      .btnText { fill: #06201d; }
-      .btn2 { fill: #0d1117; stroke: #3b4756; }
-      .btn2Text { fill: #f3f6f8; }
-      .sweep { stroke: #2dd4bf; }
-    }
-
-    @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes pop { 0% { opacity: 0; transform: scale(.8); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    @keyframes drift { 0% { transform: translate(0,0); } 50% { transform: translate(-60px, 24px); } 100% { transform: translate(0,0); } }
-    @keyframes words { 0%, 24% { opacity: 1; transform: translateY(0); } 30%, 94% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: translateY(0); } }
-    @keyframes dash { to { stroke-dashoffset: 0; } }
-    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-    .up { opacity: 0; animation: up .7s cubic-bezier(.2,.7,.2,1) forwards; }
-    .pop { opacity: 0; transform-origin: center; transform-box: fill-box; animation: pop .6s cubic-bezier(.2,.7,.2,1) forwards; }
-    .d1 { animation-delay: .1s } .d2 { animation-delay: .25s } .d3 { animation-delay: .4s } .d4 { animation-delay: .55s }
-    .d5 { animation-delay: .7s } .d6 { animation-delay: .85s } .d7 { animation-delay: 1s } .d8 { animation-delay: 1.15s }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .w { fill: #fafafa; }
+    .g1 { fill: #a1a1aa; }
+    .g2 { fill: #71717a; }
+    .g3 { fill: #52525b; }
+    .accent { fill: #2dd4bf; }
+    .line { stroke: #ffffff; stroke-opacity: .08; }
+    .glass { fill: #ffffff; fill-opacity: .025; stroke: #ffffff; stroke-opacity: .09; }
+    @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes hue { 0% { transform: translateX(0); } 50% { transform: translateX(-140px); } 100% { transform: translateX(0); } }
+    .fade { opacity: 0; animation: fade 1s cubic-bezier(.2,.7,.2,1) forwards; }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; } }
-
-    .word { opacity: 0; animation: words 12.8s ease-in-out infinite; }
-    .line { opacity: 0; animation: up .35s ease-out forwards; }
-    </style>
+</style>
 
   <defs>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#0AFFE8" stop-opacity="0.38"/>
-      <stop offset="0.55" stop-color="#0AFFE8" stop-opacity="0.08"/>
-      <stop offset="1" stop-color="#0AFFE8" stop-opacity="0"/>
+    <linearGradient id="bgh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0b10"/><stop offset="1" stop-color="#050507"/>
+    </linearGradient>
+    <radialGradient id="aurah" cx="0.5" cy="0" r="0.9">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity=".22"/>
+      <stop offset=".35" stop-color="#6366f1" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path class="grid" d="M28 0H0V28" fill="none" stroke-width="1"/>
+    <linearGradient id="hairh" x1="0" x2="1">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#2dd4bf" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="texth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a1a1aa"/>
+    </linearGradient>
+    <linearGradient id="tealh" x1="0" x2="1">
+      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#2dd4bf"/><stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <pattern id="gridh" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/>
     </pattern>
-    <clipPath id="r"><rect width="1200" height="340" rx="20"/></clipPath>
-    <clipPath id="wordclip"><rect x="0" y="-60" width="520" height="80"/></clipPath>
+    <clipPath id="cliph"><rect width="1200" height="440" rx="16"/></clipPath>
+    <filter id="blurh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
   </defs>
-  <g clip-path="url(#r)">
-    <rect class="bg" width="1200" height="340"/>
-    <rect width="1200" height="340" fill="url(#grid)" opacity="0.9"/>
-    <g style="animation: drift 9s ease-in-out infinite; transform-origin: center;">
-      <ellipse cx="1000" cy="60" rx="520" ry="300" fill="url(#glow)"/>
+<g clip-path="url(#cliph)"><rect width="1200" height="440" fill="url(#bgh)"/><rect width="1200" height="440" fill="url(#gridh)"/><rect width="1200" height="440" fill="url(#aurah)"/></g><rect x=".5" y=".5" width="1199" height="439" rx="16" fill="none" class="line" stroke-width="1"/><rect x="240.0" y="0" width="720.0" height="1" fill="url(#hairh)"/>
+  <g clip-path="url(#cliph)">
+    <g style="animation: hue 14s ease-in-out infinite">
+      <ellipse cx="720" cy="-40" rx="380" ry="170" fill="#2dd4bf" fill-opacity=".16" filter="url(#blurh)"/>
+      <ellipse cx="1040" cy="40" rx="260" ry="140" fill="#6366f1" fill-opacity=".12" filter="url(#blurh)"/>
     </g>
   </g>
-  <rect class="card" x="0.5" y="0.5" width="1199" height="339" rx="20" fill="none" stroke-width="1"/>
-  <path class="sweep" d="M20 339.5 H1180" fill="none" stroke-width="2" stroke-linecap="round" stroke-dasharray="1160" stroke-dashoffset="1160" style="animation: dash 1.6s .3s cubic-bezier(.2,.7,.2,1) forwards" opacity="0.9"/>
 
-  <g transform="translate(64 62)"><g class="pop d1">
-    <rect class="chip" width="64" height="64" rx="16" stroke-width="1"/>
-    <path class="ink" d="M18 18 L46 46 M46 18 L18 46" stroke-width="7" stroke-linecap="round" fill="none"/>
-  </g></g>
-
-  <text class="title up d2" x="148" y="92" font-size="24" font-weight="700" letter-spacing="2">XDEVSOFT</text>
-  <g class="up d3">
-    <text class="title" x="148" y="146" font-size="54" font-weight="800" letter-spacing="-1.5">We build</text>
-    <g transform="translate(398 146)" clip-path="url(#wordclip)">
-      <text class="accent word" x="0" y="0" font-size="54" font-weight="800" letter-spacing="-1.5" style="animation-delay:0.0s">mobile apps</text>
-<text class="accent word" x="0" y="0" font-size="54" font-weight="800" letter-spacing="-1.5" style="animation-delay:3.2s">web platforms</text>
-<text class="accent word" x="0" y="0" font-size="54" font-weight="800" letter-spacing="-1.5" style="animation-delay:6.4s">AI products</text>
-<text class="accent word" x="0" y="0" font-size="54" font-weight="800" letter-spacing="-1.5" style="animation-delay:9.600000000000001s">cloud backends</text>
-
-    </g>
-  </g>
-  <text class="muted up d4" x="148" y="180" font-size="18" font-weight="500">Full-stack · Cross-platform · AI-powered development studio</text>
-
-  <g transform="translate(64 216)" font-size="15" font-weight="600">
-    <g class="up d5">
-      <rect class="chip" width="206" height="40" rx="20" stroke-width="1"/>
-      <circle class="accent" cx="20" cy="20" r="5"/>
-      <text class="chipText" x="34" y="25">Flutter &amp; Dart native-feel</text>
-    </g>
-    <g transform="translate(220 0)"><g class="up d6">
-      <rect class="chip" width="178" height="40" rx="20" stroke-width="1"/>
-      <circle class="accent" cx="20" cy="20" r="5"/>
-      <text class="chipText" x="34" y="25">Next.js &amp; TypeScript</text>
-    </g></g>
-    <g transform="translate(412 0)"><g class="up d7">
-      <rect class="chip" width="186" height="40" rx="20" stroke-width="1"/>
-      <circle class="accent" cx="20" cy="20" r="5"/>
-      <text class="chipText" x="34" y="25">LLM pipelines in prod</text>
-    </g></g>
+  <g class="fade" style="animation-delay:.05s">
+    <rect x="72" y="72" width="8" height="8" rx="2" class="accent"/>
+    <text class="mono g1" x="92" y="80" font-size="12.5" letter-spacing="2.5">XDEVSOFT  ·  SOFTWARE STUDIO</text>
   </g>
 
-  <g transform="translate(64 290)" font-size="14"><g class="up d8">
-    <text class="title" font-weight="700" x="0" y="0">15+</text><text class="muted" x="32" y="0">apps shipped</text>
-    <text class="title" font-weight="700" x="150" y="0">55</text><text class="muted" x="174" y="0">public repos</text>
-    <text class="title" font-weight="700" x="290" y="0">100%</text><text class="muted" x="336" y="0">open-source first</text>
-  </g></g>
+  <text class="fade" style="animation-delay:.2s" x="72" y="178" font-size="72" font-weight="700" letter-spacing="-3" fill="url(#texth)">Software that feels</text>
+  <text class="fade" style="animation-delay:.35s" x="72" y="258" font-size="72" font-weight="700" letter-spacing="-3" fill="url(#tealh)">built, not assembled.</text>
 
-  <g transform="translate(820 72)"><g class="up d4">
-    <rect class="card" width="316" height="196" rx="14" stroke-width="1"/>
-    <circle cx="20" cy="20" r="5" fill="#f87171"/>
-    <circle cx="38" cy="20" r="5" fill="#fbbf24"/>
-    <circle cx="56" cy="20" r="5" fill="#34d399"/>
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
-      <text class="muted line" x="20" y="56" style="animation-delay:1.0s"><tspan class="accent" font-weight="700">class</tspan> <tspan class="title">App</tspan> <tspan class="accent" font-weight="700">extends</tspan> <tspan class="title">StatelessWidget</tspan> {</text>
-<text class="muted line" x="36" y="80" style="animation-delay:1.35s">@override</text>
-<text class="muted line" x="36" y="104" style="animation-delay:1.7s"><tspan class="title">Widget</tspan> build(<tspan class="title">BuildContext</tspan> c) =&gt;</text>
-<text class="muted line" x="52" y="128" style="animation-delay:2.05s"><tspan class="title">MaterialApp</tspan>(</text>
-<text class="muted line" x="68" y="152" style="animation-delay:2.4s">theme: <tspan class="accent">Brand</tspan>.light,</text>
-<text class="muted line" x="68" y="176" style="animation-delay:2.75s">home: <tspan class="accent">AIHome</tspan>(),</text>
+  <text class="fade g1" style="animation-delay:.5s" x="72" y="306" font-size="19" letter-spacing="-.2">Cross-platform apps, modern web and production AI systems, designed and shipped by a senior team.</text>
 
-      <rect class="accent" x="208" y="164" width="7" height="16" style="animation: blink 1s step-end infinite"/>
+  <g class="fade" style="animation-delay:.65s">
+    <line x1="72" y1="350" x2="1128" y2="350" class="line" stroke-width="1"/>
+    <g transform="translate(72 392)">
+      <text class="w" font-size="26" font-weight="600" letter-spacing="-1" x="0" y="0">15+</text>
+      <text class="g2" font-size="13" x="0" y="22">Apps shipped to stores</text>
+      <line x1="226" y1="-24" x2="226" y2="28" class="line"/>
+      <text class="w" font-size="26" font-weight="600" letter-spacing="-1" x="256" y="0">55</text>
+      <text class="g2" font-size="13" x="256" y="22">Repositories maintained</text>
+      <line x1="482" y1="-24" x2="482" y2="28" class="line"/>
+      <text class="w" font-size="26" font-weight="600" letter-spacing="-1" x="512" y="0">3</text>
+      <text class="g2" font-size="13" x="512" y="22">Platforms, one codebase</text>
+      <line x1="738" y1="-24" x2="738" y2="28" class="line"/>
+      <text class="w" font-size="26" font-weight="600" letter-spacing="-1" x="768" y="0">100%</text>
+      <text class="g2" font-size="13" x="768" y="22">Open-source first</text>
     </g>
-  </g></g>
+  </g>
 
 </svg>

@@ -1,77 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260">
 <style>
-    .bg { fill: #ffffff; }
-    .grid { stroke: #e6ebef; }
-    .card { fill: #ffffff; stroke: #e3e8ec; }
-    .tint { fill: #ecfdf8; }
-    .title { fill: #0b1220; }
-    .accent { fill: #0d9488; }
-    .ink { stroke: #0d9488; }
-    .muted { fill: #5b6775; }
-    .chip { fill: #f3f6f8; stroke: #e3e8ec; }
-    .chipText { fill: #334155; }
-    .btn { fill: #0b1220; }
-    .btnText { fill: #ffffff; }
-    .btn2 { fill: #ffffff; stroke: #cbd5e1; }
-    .btn2Text { fill: #0b1220; }
-    .sweep { stroke: #0d9488; }
     text { font-family: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #0d1117; }
-      .grid { stroke: #1b2430; }
-      .card { fill: #0d1117; stroke: #273241; }
-      .tint { fill: #0f2a2a; }
-      .title { fill: #f3f6f8; }
-      .accent { fill: #2dd4bf; }
-      .ink { stroke: #2dd4bf; }
-      .muted { fill: #9aa7b4; }
-      .chip { fill: #161c25; stroke: #273241; }
-      .chipText { fill: #c8d2dc; }
-      .btn { fill: #2dd4bf; }
-      .btnText { fill: #06201d; }
-      .btn2 { fill: #0d1117; stroke: #3b4756; }
-      .btn2Text { fill: #f3f6f8; }
-      .sweep { stroke: #2dd4bf; }
-    }
-
-    @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes pop { 0% { opacity: 0; transform: scale(.8); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    @keyframes drift { 0% { transform: translate(0,0); } 50% { transform: translate(-60px, 24px); } 100% { transform: translate(0,0); } }
-    @keyframes words { 0%, 24% { opacity: 1; transform: translateY(0); } 30%, 94% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: translateY(0); } }
-    @keyframes dash { to { stroke-dashoffset: 0; } }
-    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-    .up { opacity: 0; animation: up .7s cubic-bezier(.2,.7,.2,1) forwards; }
-    .pop { opacity: 0; transform-origin: center; transform-box: fill-box; animation: pop .6s cubic-bezier(.2,.7,.2,1) forwards; }
-    .d1 { animation-delay: .1s } .d2 { animation-delay: .25s } .d3 { animation-delay: .4s } .d4 { animation-delay: .55s }
-    .d5 { animation-delay: .7s } .d6 { animation-delay: .85s } .d7 { animation-delay: 1s } .d8 { animation-delay: 1.15s }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .w { fill: #fafafa; }
+    .g1 { fill: #a1a1aa; }
+    .g2 { fill: #71717a; }
+    .g3 { fill: #52525b; }
+    .accent { fill: #2dd4bf; }
+    .line { stroke: #ffffff; stroke-opacity: .08; }
+    .glass { fill: #ffffff; fill-opacity: .025; stroke: #ffffff; stroke-opacity: .09; }
+    @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes hue { 0% { transform: translateX(0); } 50% { transform: translateX(-140px); } 100% { transform: translateX(0); } }
+    .fade { opacity: 0; animation: fade 1s cubic-bezier(.2,.7,.2,1) forwards; }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; } }
-@keyframes pulse { 0% { opacity: 1; transform: scale(1);} 70% { opacity: 0; transform: scale(2.6);} 100% { opacity: 0; } }</style>
+</style>
 
   <defs>
-    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0AFFE8" stop-opacity="0.22"/><stop offset="1" stop-color="#0AFFE8" stop-opacity="0"/></linearGradient>
-    <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#0AFFE8" stop-opacity="0.18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-    <clipPath id="c"><rect x="0.5" y="0.5" width="1199" height="199" rx="20"/></clipPath>
+    <linearGradient id="bgc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0b10"/><stop offset="1" stop-color="#050507"/>
+    </linearGradient>
+    <radialGradient id="aurac" cx="0.5" cy="0" r="0.9">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity=".22"/>
+      <stop offset=".35" stop-color="#6366f1" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hairc" x1="0" x2="1">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#2dd4bf" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="textc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a1a1aa"/>
+    </linearGradient>
+    <linearGradient id="tealc" x1="0" x2="1">
+      <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#2dd4bf"/><stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <pattern id="gridc" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <clipPath id="clipc"><rect width="1200" height="260" rx="16"/></clipPath>
+    <filter id="blurc" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
   </defs>
-  <rect class="card" x="0.5" y="0.5" width="1199" height="199" rx="20" stroke-width="1"/>
-  <rect x="0.5" y="0.5" width="1199" height="199" rx="20" fill="url(#g)"/>
-  <g clip-path="url(#c)"><rect x="0" y="0" width="1200" height="200" fill="url(#sh)" style="animation: shimmer 5s 1s ease-in-out infinite"/></g>
-  <text class="title up d1" x="56" y="82" font-size="30" font-weight="800" letter-spacing="-0.5">Have a product in mind?</text>
-  <text class="muted up d2" x="56" y="116" font-size="17">Production-ready apps, polished UX and AI features that actually ship.</text>
-  <g transform="translate(56 140)" font-size="13.5" font-weight="600">
-    <g class="up d3"><rect class="chip" width="118" height="30" rx="15" stroke-width="1"/><text class="chipText" x="16" y="20">Quality code</text></g>
-    <g class="up d4"><rect class="chip" x="128" width="128" height="30" rx="15" stroke-width="1"/><text class="chipText" x="144" y="20">Rapid delivery</text></g>
-    <g class="up d5"><rect class="chip" x="266" width="214" height="30" rx="15" stroke-width="1"/><text class="chipText" x="282" y="20">Transparent communication</text></g>
-    <g class="up d6"><rect class="chip" x="490" width="168" height="30" rx="15" stroke-width="1"/><text class="chipText" x="506" y="20">AI-ready from day one</text></g>
+<g clip-path="url(#clipc)"><rect width="1200" height="260" fill="url(#bgc)"/><rect width="1200" height="260" fill="url(#gridc)"/><rect width="1200" height="260" fill="url(#aurac)"/></g><rect x=".5" y=".5" width="1199" height="259" rx="16" fill="none" class="line" stroke-width="1"/><rect x="240.0" y="0" width="720.0" height="1" fill="url(#hairc)"/>
+  <text x="600" y="112" text-anchor="middle" font-size="40" font-weight="700" letter-spacing="-1.8" fill="url(#textc)">Have something worth building?</text>
+  <text class="g1" x="600" y="146" text-anchor="middle" font-size="16">We take on a small number of products at a time so each one gets senior attention.</text>
+  <g transform="translate(486 176)">
+    <rect width="228" height="48" rx="10" fill="#fafafa"/>
+    <text x="114" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#09090b">Start a conversation</text>
   </g>
-  <g transform="translate(900 60)"><g class="pop d4">
-    <rect class="btn" width="244" height="80" rx="16"/>
-    <text class="btnText" x="122" y="40" font-size="18" font-weight="700" text-anchor="middle">Start a conversation</text>
-    <text class="btnText" x="122" y="62" font-size="13" text-anchor="middle" opacity=".75">xdevsoft0@gmail.com</text>
-    <g style="animation: pulse 2s infinite; transform-origin: 224px 16px;">
-      <circle cx="224" cy="16" r="5" fill="#0AFFE8"/>
-    </g>
-  </g></g>
+  <text class="mono g3" x="600" y="246" text-anchor="middle" font-size="11.5" letter-spacing="1.5">XDEVSOFT0@GMAIL.COM</text>
 
 </svg>
